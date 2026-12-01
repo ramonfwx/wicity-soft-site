@@ -1,4 +1,6 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+import { projects } from './utils/site'
+
 // Prefixo da publicação (GitHub Pages usa /wicity-soft-site/); vazio em dev e no domínio próprio
 const base = (process.env.NUXT_APP_BASE_URL || '/').replace(/\/$/, '')
 
@@ -56,7 +58,8 @@ export default defineNuxtConfig({
     preset: 'cloudflare-pages',
     prerender: {
       crawlLinks: true,
-      routes: ['/']
+      // a vitrine só mostra um projeto por vez no HTML: sem esta lista, as páginas dos outros não são geradas
+      routes: ['/', ...projects.map((p) => `/projetos/${p.slug}`)]
     }
   },
 
