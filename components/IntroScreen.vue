@@ -6,12 +6,11 @@
     <div class="intro-glow"></div>
 
     <div class="relative flex flex-col items-center px-4">
-      <div class="flex items-center">
-        <span class="intro-brace intro-brace-l">{</span>
+      <img class="intro-logo" :src="asset('/brand/logo-branco.svg')" alt="" width="220" height="129" />
+      <div class="mt-5 flex items-center">
         <p class="intro-name">
           <span v-for="(c, i) in letters" :key="i" :style="{ '--i': i }" :class="i > 6 ? 'text-blue-400' : ''">{{ c === ' ' ? ' ' : c }}</span>
         </p>
-        <span class="intro-brace intro-brace-r">}</span>
       </div>
       <p class="intro-tag">Software sob medida</p>
       <span class="intro-dots"><i></i><i></i><i></i></span>
@@ -22,6 +21,7 @@
 <script setup>
 import { company } from '~/utils/site'
 
+const asset = useAsset()
 const letters = [...company.name]
 const show = useState('intro-show', () => true)
 const el = ref(null)
@@ -64,7 +64,7 @@ onMounted(() => {
   color: #fff;
   cursor: pointer;
   clip-path: circle(150% at 50% 50%);
-  animation: intro-out 0.75s cubic-bezier(0.76, 0, 0.24, 1) 2.35s forwards;
+  animation: intro-out 0.75s cubic-bezier(0.76, 0, 0.24, 1) 2.9s forwards;
 }
 @keyframes intro-out {
   99% { visibility: visible; }
@@ -75,7 +75,7 @@ html.no-intro .intro {
 }
 /* enquanto a abertura está na tela, as animações do topo esperam por ela */
 html:not(.no-intro) {
-  --intro: 2500ms;
+  --intro: 3050ms;
 }
 
 .intro-grid {
@@ -107,10 +107,20 @@ html:not(.no-intro) {
   to { transform: scale(1); opacity: 1; }
 }
 
+.intro-logo {
+  width: clamp(130px, 38vw, 230px);
+  height: auto;
+  animation: intro-logo 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+@keyframes intro-logo {
+  from { opacity: 0; transform: scale(0.72) translateY(14px); clip-path: inset(0 100% 0 0); }
+  to { opacity: 1; transform: none; clip-path: inset(0 0 0 0); }
+}
+
 .intro-name {
   display: flex;
   white-space: nowrap;
-  font-size: clamp(2rem, 8vw, 5.5rem);
+  font-size: clamp(1.7rem, 6vw, 3.4rem);
   font-weight: 600;
   letter-spacing: -0.045em;
   line-height: 1.1;
@@ -119,7 +129,7 @@ html:not(.no-intro) {
   display: inline-block;
   opacity: 0;
   animation: intro-letter 0.7s cubic-bezier(0.34, 1.4, 0.64, 1) forwards;
-  animation-delay: calc(0.45s + var(--i) * 0.065s);
+  animation-delay: calc(0.95s + var(--i) * 0.06s);
 }
 @keyframes intro-letter {
   from { opacity: 0; transform: translateY(0.6em) scale(0.4) rotate(-14deg); filter: blur(10px); }
@@ -154,7 +164,7 @@ html:not(.no-intro) {
   text-transform: uppercase;
   color: #93c5fd;
   letter-spacing: 0.32em;
-  animation: intro-tag 0.8s cubic-bezier(0.22, 1, 0.36, 1) 1.35s both;
+  animation: intro-tag 0.8s cubic-bezier(0.22, 1, 0.36, 1) 1.8s both;
 }
 @keyframes intro-tag {
   from { opacity: 0; letter-spacing: 0.8em; }

@@ -41,7 +41,8 @@ export default defineNuxtConfig({
         { name: 'twitter:card', content: 'summary' }
       ],
       link: [
-        { rel: 'icon', type: 'image/x-icon', href: `${base}/favicon.ico` },
+        { rel: 'icon', type: 'image/svg+xml', href: `${base}/favicon.svg` },
+        { rel: 'icon', type: 'image/x-icon', href: `${base}/favicon.ico`, sizes: '48x48' },
         { rel: 'icon', type: 'image/png', sizes: '32x32', href: `${base}/brand/icone-32.png` },
         { rel: 'icon', type: 'image/png', sizes: '16x16', href: `${base}/brand/icone-16.png` },
         { rel: 'apple-touch-icon', href: `${base}/brand/icone-180.png` },
