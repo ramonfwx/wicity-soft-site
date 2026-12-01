@@ -10,7 +10,7 @@
     >
       <div class="flex h-[60px] items-center justify-between pl-6 pr-2.5">
         <NuxtLink to="/" class="flex items-center gap-2.5 text-[1.1rem] font-semibold tracking-tight text-ink" :aria-label="`${company.name}, página inicial`" @click="open = false">
-          <img :src="asset('/brand/logo-azul.svg')" alt="" width="42" height="25" class="h-[25px] w-auto" />{{ company.name }}
+          <LogoMark class="h-[25px] w-auto" color="#2563EB" shine-color="#FFFFFF" loop :delay="3.4" />{{ company.name }}
         </NuxtLink>
 
         <nav class="hidden items-center gap-1 lg:flex" aria-label="Principal">
@@ -36,7 +36,6 @@
 import { Menu, X } from 'lucide-vue-next'
 import { company, nav } from '~/utils/site'
 
-const asset = useAsset()
 const open = ref(false)
 const scrolled = ref(false)
 const hidden = ref(false)

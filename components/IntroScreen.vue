@@ -6,7 +6,7 @@
     <div class="intro-glow"></div>
 
     <div class="relative flex flex-col items-center px-4">
-      <img class="intro-logo" :src="asset('/brand/logo-branco.svg')" alt="" width="220" height="129" />
+      <LogoMark class="intro-mark" color="#FFFFFF" shine-color="#60A5FA" assemble :delay="0.15" />
       <div class="mt-5 flex items-center">
         <p class="intro-name">
           <span v-for="(c, i) in letters" :key="i" :style="{ '--i': i }" :class="i > 6 ? 'text-blue-400' : ''">{{ c === ' ' ? ' ' : c }}</span>
@@ -21,7 +21,6 @@
 <script setup>
 import { company } from '~/utils/site'
 
-const asset = useAsset()
 const letters = [...company.name]
 const show = useState('intro-show', () => true)
 const el = ref(null)
@@ -107,14 +106,9 @@ html:not(.no-intro) {
   to { transform: scale(1); opacity: 1; }
 }
 
-.intro-logo {
+.intro-mark {
   width: clamp(130px, 38vw, 230px);
   height: auto;
-  animation: intro-logo 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
-}
-@keyframes intro-logo {
-  from { opacity: 0; transform: scale(0.72) translateY(14px); clip-path: inset(0 100% 0 0); }
-  to { opacity: 1; transform: none; clip-path: inset(0 0 0 0); }
 }
 
 .intro-name {

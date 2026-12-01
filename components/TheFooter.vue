@@ -3,7 +3,7 @@
     <div class="container-site py-9 sm:py-16 md:py-20">
       <div class="grid gap-7 md:grid-cols-12 md:gap-12">
         <div class="md:col-span-5">
-          <p class="flex items-center gap-2.5 text-[1.1rem] font-semibold tracking-tight"><img :src="asset('/brand/logo-branco.svg')" alt="" width="42" height="25" class="h-[25px] w-auto" />{{ company.name }}</p>
+          <p class="flex items-center gap-2.5 text-[1.1rem] font-semibold tracking-tight"><LogoMark class="h-[25px] w-auto" color="#FFFFFF" shine-color="#60A5FA" loop />{{ company.name }}</p>
           <p class="mt-3 max-w-[36ch] text-[0.95rem] text-mute-dark">Criamos sistemas, plataformas e soluções digitais pensadas para o jeito que cada empresa trabalha.</p>
         </div>
 
@@ -45,7 +45,6 @@
 <script setup>
 import { company, nav, services, socials, whatsappLink } from '~/utils/site'
 
-const asset = useAsset()
 const year = new Date().getFullYear()
 const activeSocials = socials.filter((s) => s.href)
 </script>
