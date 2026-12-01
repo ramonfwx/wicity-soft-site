@@ -9,19 +9,19 @@
     </PageHero>
 
     <section class="section bg-snow">
-      <div class="container-site grid gap-12 lg:grid-cols-12">
+      <div class="container-site grid gap-7 sm:gap-12 lg:grid-cols-12">
         <div class="lg:col-span-7"><BrowserFrame :src="project.image" :alt="`Captura de tela do ${project.name}`" :domain="project.domain" eager /></div>
 
         <div class="lg:col-span-5">
           <p class="eyebrow">Sobre o projeto</p>
-          <p class="mt-4 text-[1.1rem] text-slate-700">{{ project.description }}</p>
+          <p class="mt-3 text-base text-slate-700 sm:mt-4 sm:text-[1.1rem]">{{ project.description }}</p>
 
           <p v-if="project.pending" class="mt-6 flex gap-3 rounded-card border border-line bg-white p-4 text-[0.9rem] text-mute">
             <Info :size="18" :stroke-width="1.75" class="mt-0.5 shrink-0 text-brand" />{{ project.pending }}
           </p>
 
           <template v-if="project.features.length">
-            <p class="eyebrow mt-10">O que ele faz</p>
+            <p class="eyebrow mt-6 sm:mt-10">O que ele faz</p>
             <ul class="mt-4 space-y-3">
               <li v-for="f in project.features" :key="f" class="grid grid-cols-[1.5rem_1fr] gap-2 text-[0.97rem] text-slate-700">
                 <Check :size="18" :stroke-width="2" class="mt-0.5 text-brand" />{{ f }}

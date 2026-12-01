@@ -21,14 +21,14 @@
           </ul>
         </div>
 
-        <div class="p-5">
+        <div class="p-3 sm:p-5">
           <div class="flex items-center justify-between">
             <p :key="`t${view}`" class="swap text-[0.9rem] font-medium text-white">{{ current.name }}</p>
             <span class="btn-pulse h-7 w-20 rounded-lg bg-brand"></span>
           </div>
 
-          <div class="mt-4 grid grid-cols-3 gap-3">
-            <div v-for="(l, i) in current.cards" :key="`${view}-${l}`" class="swap rounded-lg border border-night-line p-3" :style="{ animationDelay: `${i * 90}ms` }">
+          <div class="mt-3 grid grid-cols-3 gap-2 sm:mt-4 sm:gap-3">
+            <div v-for="(l, i) in current.cards" :key="`${view}-${l}`" class="swap rounded-lg border border-night-line p-2 sm:p-3" :style="{ animationDelay: `${i * 90}ms` }">
               <p class="text-[0.7rem] text-mute-dark">{{ l }}</p>
               <div class="skeleton mt-3 h-4 rounded" :style="{ width: `${current.widths[i]}%` }"></div>
               <div class="mt-2 h-1.5 overflow-hidden rounded bg-night-line"><div class="grow-x h-full rounded bg-brand" :style="{ width: `${current.widths[(i + 1) % 3]}%` }"></div></div>
@@ -36,7 +36,7 @@
           </div>
 
           <!-- gráfico: linha que se desenha ou barras que sobem, conforme a tela -->
-          <div class="mt-3 h-[122px] rounded-lg border border-night-line p-3">
+          <div class="mt-2 h-[78px] rounded-lg border border-night-line p-2 sm:mt-3 sm:h-[122px] sm:p-3">
             <svg v-if="current.chart === 'line'" :key="`l${view}`" viewBox="0 0 600 120" class="h-full w-full overflow-visible" preserveAspectRatio="none">
               <g stroke="#1E293B" stroke-width="1"><path d="M0 20H600M0 60H600M0 100H600" /></g>
               <path class="area" :d="`${current.path} V120 H0Z`" fill="#2563EB" fill-opacity="0.14" />
@@ -47,8 +47,8 @@
             </div>
           </div>
 
-          <div class="mt-3 divide-y divide-night-line rounded-lg border border-night-line">
-            <div v-for="(row, i) in rows" :key="i" class="flex items-center gap-3 px-3 py-2.5">
+          <div class="mt-2 divide-y divide-night-line sm:mt-3 rounded-lg border border-night-line">
+            <div v-for="(row, i) in rows" :key="i" class="flex items-center gap-3 px-3 py-1.5 last:hidden sm:py-2.5 sm:last:flex">
               <span class="h-2 w-2 rounded-full transition-colors duration-500" :class="row === 0 ? 'bg-brand' : row === 1 ? 'live-dot bg-blue-300' : 'bg-slate-600'"></span>
               <span class="h-1.5 rounded bg-night-line transition-all duration-700" :style="{ width: `${52 - i * 8 - (view % 2) * 7}%` }"></span>
               <span :key="`${i}-${row}`" class="swap ml-auto rounded border px-2 py-0.5 text-[0.65rem]" :class="row === 0 ? 'border-brand/50 text-blue-300' : 'border-night-line text-mute-dark'">{{ statuses[row] }}</span>
@@ -60,7 +60,7 @@
 
     <!-- aviso que aparece quando uma tarefa é concluída -->
     <Transition name="toast">
-      <div v-if="toast" class="absolute -bottom-5 -left-3 flex items-center gap-3 rounded-xl border border-night-line bg-night px-4 py-3 shadow-xl shadow-black/40 sm:-left-8">
+      <div v-if="toast" class="absolute -bottom-4 -left-2 flex items-center gap-2 rounded-xl border border-night-line bg-night px-3 py-2 sm:-bottom-5 sm:gap-3 sm:px-4 sm:py-3 shadow-xl shadow-black/40 sm:-left-8">
         <span class="grid h-7 w-7 place-items-center rounded-full bg-brand text-white"><Check :size="16" :stroke-width="2.5" /></span>
         <span class="text-[0.8rem] text-white">Tarefa concluída<span class="block text-[0.68rem] text-mute-dark">Atualizado automaticamente</span></span>
       </div>

@@ -1,6 +1,6 @@
 <template>
   <!-- Faixa de destaque da frase: fundo próprio, separada da seção de soluções -->
-  <section ref="root" class="relative overflow-hidden bg-night py-[110px] text-white md:py-[170px]">
+  <section ref="root" class="relative overflow-hidden bg-night py-14 text-white sm:py-[110px] md:py-[170px]">
     <div class="band-glow absolute left-1/2 top-1/2 h-[760px] w-[1200px] -translate-x-1/2 -translate-y-1/2"></div>
     <div class="dots absolute inset-0" aria-hidden="true"></div>
 
@@ -9,7 +9,7 @@
     <span data-brace="right" class="brace pointer-events-none absolute right-[0.5%] top-1/2 hidden -translate-y-1/2 xl:block" aria-hidden="true">}</span>
 
     <div class="container-site relative">
-      <span class="mx-auto mb-10 block h-1 w-16 rounded-full bg-brand" aria-hidden="true"></span>
+      <span class="mx-auto mb-5 block h-1 w-12 sm:mb-10 sm:w-16 rounded-full bg-brand" aria-hidden="true"></span>
       <WordReveal text="Cada empresa trabalha de um jeito. Por isso o software precisa se adaptar a ela, e não o contrário." :highlight="['se', 'adaptar']" highlight-class="text-blue-400" />
     </div>
   </section>

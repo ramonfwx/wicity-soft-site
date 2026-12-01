@@ -1,12 +1,12 @@
 <template>
-  <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+  <ul class="grid gap-2.5 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
     <li v-for="(s, i) in items" :key="s.title" v-reveal="(i % 3) * 110">
-      <div class="card-lift spot group relative h-full overflow-hidden p-7" @pointermove="move">
-        <span class="relative grid h-11 w-11 place-items-center rounded-xl bg-brand-soft text-brand transition duration-300 group-hover:-rotate-6 group-hover:bg-brand group-hover:text-white">
+      <div class="card-lift spot group relative grid h-full grid-cols-[2.75rem_1fr] content-start gap-x-3.5 overflow-hidden p-4 sm:block sm:p-7" @pointermove="move">
+        <span class="relative row-span-2 grid h-11 w-11 place-items-center rounded-xl bg-brand-soft text-brand transition duration-300 group-hover:-rotate-6 group-hover:bg-brand group-hover:text-white">
           <component :is="icons[s.icon]" :size="22" :stroke-width="1.75" />
         </span>
-        <h3 class="relative mt-6 text-[1.15rem] font-semibold tracking-tight">{{ s.title }}</h3>
-        <p class="relative mt-2 text-[0.95rem] text-mute">{{ s.text }}</p>
+        <h3 class="relative text-base sm:mt-6 sm:text-[1.15rem] font-semibold tracking-tight">{{ s.title }}</h3>
+        <p class="relative mt-0.5 text-[0.87rem] leading-snug text-mute sm:mt-2 sm:text-[0.95rem] sm:leading-relaxed">{{ s.text }}</p>
       </div>
     </li>
   </ul>

@@ -1,6 +1,6 @@
 <template>
   <!-- Ícone animado "da ideia à solução": a lâmpada acende e o que vira software gira em volta -->
-  <div class="relative mx-auto aspect-square w-full max-w-[320px]" aria-hidden="true">
+  <div class="relative mx-auto aspect-square w-full max-w-[200px] sm:max-w-[320px]" aria-hidden="true">
     <div class="absolute inset-0 rounded-full border border-white/25"></div>
     <div class="absolute inset-[16%] rounded-full border border-dashed border-white/35 spin-slow"></div>
 

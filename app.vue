@@ -1,5 +1,6 @@
 <template>
   <div>
+    <IntroScreen />
     <ScrollProgress />
     <TheHeader />
     <main>

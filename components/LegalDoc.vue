@@ -1,13 +1,13 @@
 <template>
   <div>
     <section class="bg-night text-white">
-      <div class="container-site pb-14 pt-16 md:pb-20 md:pt-24">
+      <div class="container-site pb-9 pt-8 md:pb-20 md:pt-24">
         <p class="eyebrow !text-blue-400">Legal</p>
-        <h1 class="t-display mt-5 max-w-4xl text-[clamp(2.4rem,6vw,4.4rem)]">{{ title }}</h1>
+        <h1 class="t-display mt-5 max-w-4xl text-[clamp(1.85rem,6vw,4.4rem)]">{{ title }}</h1>
         <p class="mt-5 font-mono text-xs text-mute-dark">Atualizada em {{ updated }}</p>
       </div>
     </section>
-    <div class="container-site pb-20 pt-12 md:pb-28">
+    <div class="container-site pb-12 pt-8 md:pb-28 md:pt-12">
       <article class="legal max-w-[66ch]">
         <slot />
       </article>

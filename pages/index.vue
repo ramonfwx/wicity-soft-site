@@ -5,13 +5,13 @@
     <!-- Hero escuro -->
     <section id="inicio" ref="hero" class="relative overflow-hidden bg-night text-white">
       <HeroBackground />
-      <div class="container-site relative grid items-center gap-14 pb-[88px] pt-16 md:pt-24 lg:grid-cols-12 lg:gap-10 lg:pb-[120px]">
+      <div class="container-site relative grid items-center gap-9 pb-10 pt-8 sm:gap-14 sm:pb-[88px] sm:pt-16 md:pt-24 lg:grid-cols-12 lg:gap-10 lg:pb-[120px]">
         <div data-hero-text class="lg:col-span-6">
-          <HeroTitle class="text-[clamp(2.05rem,4vw,3.65rem)]" />
-          <p class="rise mt-7 max-w-[46ch] text-[1.1rem] text-mute-dark" style="--d: 900ms">
+          <HeroTitle class="text-[clamp(1.95rem,4vw,3.65rem)]" />
+          <p class="rise mt-4 max-w-[46ch] text-base text-mute-dark sm:mt-7 sm:text-[1.1rem]" style="--d: 900ms">
             Criamos sistemas, plataformas e soluções digitais pensadas para o jeito que sua empresa trabalha.
           </p>
-          <div class="rise mt-9 flex flex-wrap gap-3" style="--d: 1050ms">
+          <div class="rise mt-6 flex flex-wrap gap-2.5 sm:mt-9 sm:gap-3 [&>a]:w-full sm:[&>a]:w-auto" style="--d: 1050ms">
             <NuxtLink to="/contato" class="btn-primary">Conversar sobre meu projeto <ArrowRight :size="18" :stroke-width="1.75" class="arrow" /></NuxtLink>
             <NuxtLink to="/projetos" class="btn-outline-dark">Ver projetos</NuxtLink>
           </div>
@@ -19,7 +19,7 @@
 
         <div class="rise-scale [perspective:1400px] lg:col-span-6" style="--d: 500ms">
           <div data-hero-preview class="[transform-style:preserve-3d]"><HeroPreview /></div>
-          <p class="mt-3 text-right font-mono text-[0.68rem] text-slate-500">Ilustração de interface</p>
+          <p class="mt-3 hidden text-right font-mono sm:block text-[0.68rem] text-slate-500">Ilustração de interface</p>
         </div>
       </div>
     </section>
@@ -35,7 +35,7 @@
     <section id="solucoes" class="section bg-white">
       <div class="container-site">
         <SectionHeading center eyebrow="Soluções" title="O que a gente desenvolve para a sua empresa." text="Cada solução parte de um problema real do seu dia a dia, explicado em linguagem simples." />
-        <div class="mt-14"><ServicesGrid /></div>
+        <div class="mt-7 sm:mt-14"><ServicesGrid /></div>
       </div>
     </section>
 
@@ -43,19 +43,19 @@
     <section id="processo" class="section bg-night text-white">
       <div class="container-site">
         <SectionHeading dark eyebrow="Processo" title="Como um projeto acontece." text="Quatro etapas, com você acompanhando cada uma." />
-        <div class="mt-16"><ProcessTimeline /></div>
+        <div class="mt-8 sm:mt-16"><ProcessTimeline /></div>
       </div>
     </section>
 
     <!-- Diferenciais -->
     <section id="diferenciais" class="section bg-snow">
-      <div class="container-site grid gap-12 lg:grid-cols-12">
+      <div class="container-site grid gap-5 sm:gap-12 lg:grid-cols-12">
         <div class="lg:col-span-5">
           <SectionHeading eyebrow="Diferenciais" title="Do jeito que o seu negócio precisa." />
           <FitBlocks />
         </div>
         <ul class="lg:col-span-7">
-          <li v-for="(d, i) in differentials" :key="d.title" v-reveal="i * 50" class="grid grid-cols-[2rem_1fr] gap-4 border-t border-line py-6 first:border-t-0 first:pt-0">
+          <li v-for="(d, i) in differentials" :key="d.title" v-reveal="i * 50" class="grid grid-cols-[2rem_1fr] gap-4 border-t border-line py-3 first:border-t-0 first:pt-0 sm:py-6">
             <Check :size="20" :stroke-width="2" class="mt-1 text-brand" />
             <div>
               <h3 class="font-semibold tracking-tight">{{ d.title }}</h3>

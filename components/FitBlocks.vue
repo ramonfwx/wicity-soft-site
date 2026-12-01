@@ -1,6 +1,6 @@
 <template>
   <!-- "Do jeito que o seu negócio precisa": as peças chegam soltas e se encaixam -->
-  <div class="relative mx-auto mt-12 h-[260px] w-[260px] lg:mx-0" aria-hidden="true">
+  <div class="relative mx-auto -my-10 h-[260px] w-[260px] scale-[0.56] sm:mb-0 sm:mt-12 sm:scale-100 lg:mx-0" aria-hidden="true">
     <div v-for="(p, i) in pieces" :key="i" class="piece absolute grid h-[112px] w-[112px] place-items-center rounded-3xl" :class="p.class" :style="{ '--x': p.x, '--y': p.y, '--r': p.r }">
       <component :is="p.icon" :size="40" :stroke-width="1.6" :class="p.spin ? 'gear' : ''" />
     </div>

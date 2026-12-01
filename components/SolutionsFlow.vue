@@ -1,8 +1,8 @@
 <template>
   <!-- Faixa de soluções: um sinal percorre a linha e acende uma solução de cada vez -->
-  <div ref="root" class="border-t border-night-line bg-night py-12" aria-label="O que desenvolvemos">
+  <div ref="root" class="border-t border-night-line bg-night py-6 sm:py-12" aria-label="O que desenvolvemos">
     <div class="container-site">
-      <ul class="relative grid grid-cols-3 gap-y-9 lg:grid-cols-6">
+      <ul class="relative grid grid-cols-3 gap-y-4 sm:gap-y-9 lg:grid-cols-6">
         <!-- trilho com o sinal (desktop) -->
         <li class="pointer-events-none absolute left-[8.33%] right-[8.33%] top-7 hidden h-px bg-night-line lg:block" aria-hidden="true">
           <span class="absolute left-0 top-0 h-px bg-brand transition-all duration-700 ease-out" :style="{ width: `${(active / (items.length - 1)) * 100}%` }"></span>
@@ -10,10 +10,10 @@
         </li>
 
         <li v-for="(s, i) in items" :key="s.label" class="relative flex flex-col items-center text-center" @pointerenter="pick(i)" @pointerleave="paused = false">
-          <span class="grid h-14 w-14 place-items-center rounded-2xl border transition-all duration-500" :class="active === i ? '-translate-y-1.5 scale-110 border-brand bg-brand text-white shadow-[0_16px_30px_-10px_rgba(37,99,235,0.8)]' : 'border-night-line bg-night-800 text-slate-400'">
+          <span class="grid h-11 w-11 place-items-center rounded-xl border sm:h-14 sm:w-14 sm:rounded-2xl transition-all duration-500" :class="active === i ? '-translate-y-1.5 scale-110 border-brand bg-brand text-white shadow-[0_16px_30px_-10px_rgba(37,99,235,0.8)]' : 'border-night-line bg-night-800 text-slate-400'">
             <component :is="s.icon" :size="23" :stroke-width="1.75" />
           </span>
-          <span class="mt-3 px-1 text-[0.82rem] transition-colors duration-500 sm:text-[0.9rem]" :class="active === i ? 'text-white' : 'text-mute-dark'">{{ s.label }}</span>
+          <span class="mt-1.5 px-1 text-[0.74rem] leading-tight sm:mt-3 transition-colors duration-500 sm:text-[0.9rem]" :class="active === i ? 'text-white' : 'text-mute-dark'">{{ s.label }}</span>
         </li>
       </ul>
     </div>

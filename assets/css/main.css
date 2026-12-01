@@ -8,6 +8,13 @@
     background: #0b1220;
   }
 
+  /* no celular tudo que usa rem encolhe um pouco */
+  @media (max-width: 639px) {
+    html {
+      font-size: 15px;
+    }
+  }
+
   body {
     @apply bg-snow font-sans text-ink antialiased;
     font-size: 1rem;
@@ -33,7 +40,7 @@
 
   /* Seções com respiro de 88 a 128px */
   .section {
-    @apply py-[88px] md:py-[128px];
+    @apply py-12 sm:py-[88px] md:py-[128px];
   }
 
   .t-display {
@@ -104,7 +111,7 @@ main > div > section:first-of-type {
 .rise {
   opacity: 0;
   animation: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  animation-delay: var(--d, 0ms);
+  animation-delay: calc(var(--d, 0ms) + var(--intro, 0ms));
 }
 @keyframes rise {
   from { opacity: 0; transform: translateY(20px); }
@@ -113,7 +120,7 @@ main > div > section:first-of-type {
 .rise-scale {
   opacity: 0;
   animation: rise-scale 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  animation-delay: var(--d, 0ms);
+  animation-delay: calc(var(--d, 0ms) + var(--intro, 0ms));
 }
 @keyframes rise-scale {
   from { opacity: 0; transform: translateY(20px) scale(0.97); }
@@ -138,7 +145,7 @@ main > div > section:first-of-type {
   opacity: 0;
   transform-origin: 50% 100%;
   animation: char-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  animation-delay: var(--d, 0ms);
+  animation-delay: calc(var(--d, 0ms) + var(--intro, 0ms));
 }
 @keyframes char-in {
   from { opacity: 0; transform: translateY(0.45em) rotate(7deg); filter: blur(6px); }

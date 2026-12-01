@@ -4,13 +4,13 @@
     <ProjectIcons />
     <div class="container-site relative text-center">
       <p v-reveal class="eyebrow">Projetos</p>
-      <h2 v-lines class="t-title mx-auto mt-4 max-w-[18ch] text-[clamp(2.2rem,5.4vw,4.2rem)]">Veja o que a gente já colocou no ar.</h2>
-      <p v-reveal="100" class="mx-auto mt-5 max-w-[46ch] text-[1.1rem] text-mute">Conheça cada projeto, o que ele faz e para quem foi feito.</p>
+      <h2 v-lines class="t-title mx-auto mt-4 max-w-[18ch] text-[clamp(1.75rem,5.4vw,4.2rem)]">Veja o que a gente já colocou no ar.</h2>
+      <p v-reveal="100" class="mx-auto mt-3 max-w-[46ch] text-base text-mute sm:mt-5 sm:text-[1.1rem]">Conheça cada projeto, o que ele faz e para quem foi feito.</p>
 
-      <div v-reveal="200" class="mt-14 flex justify-center">
-        <NuxtLink to="/projetos" class="cta group relative inline-flex items-center gap-4 rounded-full bg-brand py-3 pl-9 pr-3 text-[clamp(1.1rem,2.4vw,1.5rem)] font-semibold text-white shadow-[0_24px_50px_-18px_rgba(37,99,235,0.75)] transition duration-300 hover:scale-[1.05] hover:bg-brand-hover">
+      <div v-reveal="200" class="mt-7 flex justify-center sm:mt-14">
+        <NuxtLink to="/projetos" class="cta group relative inline-flex items-center gap-3 rounded-full bg-brand py-2 pl-6 pr-2 text-[clamp(1rem,2.4vw,1.5rem)] sm:gap-4 sm:py-3 sm:pl-9 sm:pr-3 font-semibold text-white shadow-[0_24px_50px_-18px_rgba(37,99,235,0.75)] transition duration-300 hover:scale-[1.05] hover:bg-brand-hover">
           Conheça nossos projetos
-          <span class="grid h-14 w-14 place-items-center rounded-full bg-white text-brand transition-transform duration-500 group-hover:rotate-[-45deg]">
+          <span class="grid h-10 w-10 place-items-center rounded-full bg-white sm:h-14 sm:w-14 text-brand transition-transform duration-500 group-hover:rotate-[-45deg]">
             <ArrowRight :size="26" :stroke-width="2" />
           </span>
         </NuxtLink>

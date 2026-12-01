@@ -3,15 +3,15 @@
   <section id="chamada" ref="root">
     <div data-block class="bg-brand text-white">
       <div class="container-site section">
-        <div class="grid items-center gap-12 lg:grid-cols-12">
+        <div class="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
           <div class="lg:col-span-7">
-            <h2 v-lines class="t-display max-w-[18ch] text-[clamp(2.2rem,5.4vw,4.4rem)]">Vamos transformar sua ideia em uma solução real?</h2>
-            <p v-reveal="150" class="mt-6 max-w-[48ch] text-[1.1rem] text-blue-100">Conte o que você precisa. Respondemos com clareza sobre como podemos ajudar.</p>
-            <div v-reveal="250" class="mt-9">
-              <NuxtLink to="/contato" class="btn-white">Conversar sobre meu projeto <ArrowRight :size="18" :stroke-width="1.75" class="arrow" /></NuxtLink>
+            <h2 v-lines class="t-display max-w-[18ch] text-[clamp(1.75rem,5.4vw,4.4rem)]">Vamos transformar sua ideia em uma solução real?</h2>
+            <p v-reveal="150" class="mt-3 max-w-[48ch] text-base text-blue-100 sm:mt-6 sm:text-[1.1rem]">Conte o que você precisa. Respondemos com clareza sobre como podemos ajudar.</p>
+            <div v-reveal="250" class="mt-6 sm:mt-9">
+              <NuxtLink to="/contato" class="btn-white w-full sm:w-auto">Conversar sobre meu projeto <ArrowRight :size="18" :stroke-width="1.75" class="arrow" /></NuxtLink>
             </div>
           </div>
-          <div v-reveal="200" class="px-6 py-4 lg:col-span-5">
+          <div v-reveal="200" class="px-6 py-2 sm:py-4 lg:col-span-5">
             <IdeaOrbit />
           </div>
         </div>

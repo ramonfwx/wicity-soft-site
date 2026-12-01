@@ -19,18 +19,18 @@
       <p :key="index" class="ghost pointer-events-none absolute inset-x-0 top-6 select-none whitespace-nowrap text-center text-[clamp(4rem,15vw,13rem)] font-semibold leading-none tracking-[-0.06em]" aria-hidden="true">{{ current.name }}</p>
     </Transition>
 
-    <div class="container-site relative pb-16 pt-12 md:pt-20">
+    <div class="container-site relative pb-8 pt-5 md:pb-16 md:pt-20">
       <h1 class="eyebrow !text-blue-400">Nossos projetos</h1>
 
-      <div class="mt-8 grid items-center gap-10 lg:min-h-[470px] lg:grid-cols-12 lg:gap-14">
+      <div class="mt-4 grid items-center gap-5 sm:mt-8 sm:gap-10 lg:min-h-[470px] lg:grid-cols-12 lg:gap-14">
         <div class="order-2 lg:order-1 lg:col-span-5" aria-live="polite">
           <Transition :name="direction > 0 ? 'text-next' : 'text-prev'" mode="out-in">
             <div :key="index">
               <p class="line font-mono text-[0.75rem] uppercase tracking-[0.1em] text-blue-300">{{ current.category }}</p>
-              <h2 class="line t-display mt-4 text-[clamp(2.4rem,5vw,4.2rem)]" style="--l: 1">{{ current.name }}</h2>
-              <p class="line mt-5 max-w-[44ch] text-[1.1rem] text-mute-dark" style="--l: 2">{{ current.summary }}</p>
-              <div class="line mt-9 flex flex-wrap gap-3" style="--l: 3">
-                <NuxtLink :to="`/projetos/${current.slug}`" class="btn-primary !px-7 !py-4 !text-base">Ver informações <ArrowRight :size="19" :stroke-width="1.75" class="arrow" /></NuxtLink>
+              <h2 class="line t-display mt-2 text-[clamp(1.85rem,5vw,4.2rem)] sm:mt-4" style="--l: 1">{{ current.name }}</h2>
+              <p class="line mt-2 max-w-[44ch] text-base text-mute-dark sm:mt-5 sm:text-[1.1rem]" style="--l: 2">{{ current.summary }}</p>
+              <div class="line mt-5 flex flex-wrap gap-2.5 sm:mt-9 sm:gap-3" style="--l: 3">
+                <NuxtLink :to="`/projetos/${current.slug}`" class="btn-primary sm:!px-7 sm:!py-4 sm:!text-base">Ver informações <ArrowRight :size="19" :stroke-width="1.75" class="arrow" /></NuxtLink>
                 <a :href="current.href" target="_blank" rel="noopener" class="btn-outline-dark">Visitar site <ArrowUpRight :size="17" :stroke-width="1.75" /></a>
               </div>
             </div>
@@ -49,7 +49,7 @@
       </div>
 
       <!-- seletor: setas e nomes com barra de tempo -->
-      <div class="mt-12 flex items-center gap-4 md:gap-6">
+      <div class="mt-6 flex items-center gap-3 sm:mt-12 md:gap-6">
         <button type="button" class="nav-btn" aria-label="Projeto anterior" @click="go(-1)"><ArrowLeft :size="20" :stroke-width="1.75" /></button>
         <ol class="grid flex-1 gap-3" :style="{ gridTemplateColumns: `repeat(${projects.length}, minmax(0, 1fr))` }">
           <li v-for="(p, i) in projects" :key="p.slug">
