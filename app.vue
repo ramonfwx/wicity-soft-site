@@ -1,5 +1,6 @@
 <template>
   <div>
+    <ScrollProgress />
     <TheHeader />
     <main>
       <NuxtPage />
